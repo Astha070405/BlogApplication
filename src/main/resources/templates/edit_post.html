@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Post</title>
+
+  <style>
+    .form-box {
+        width: 500px;
+        margin: 50px auto;
+        padding: 25px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background: #fafafa;
+    }
+
+    input, textarea {
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #000;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-box">
+  <h2>Edit Post</h2>
+
+  <form th:action="@{/update}" th:object="${post}" method="post">
+
+    <!-- Hidden ID -->
+    <input type="hidden" th:field="*{id}">
+
+    <label>Title</label>
+    <input type="text" th:field="*{title}" required>
+
+    <label>Author</label>
+    <input type="text" th:field="*{author}" required>
+
+    <label>Content</label>
+    <textarea th:field="*{content}" rows="5" required></textarea>
+
+    <button type="submit">Update</button>
+    <button>Cancel</button>
+  </form>
+</div>
+
+</body>
+</html>
